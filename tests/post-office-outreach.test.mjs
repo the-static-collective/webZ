@@ -6,9 +6,9 @@ const token='operator-private-token-at-least-32-characters';
 const env={POST_OFFICE_OUTREACH_ENABLED:'1',POST_OFFICE_OPERATOR_TOKEN:token,RESEND_API_KEY:'re_test_mock_key'};
 const cmd={messageId:'still-here-cada-safeguarding-001',confirm:'SEND'};
 const headers={authorization:'Bearer '+token};
-async function run(body,{method='POST',headers:h={},vars=env,send=async()=>{throw Error('unexpected provider')}}={}){
+async function run(body,{method='POST',headers:h={},vars=env,clock=()=>Date.now(),send=async()=>{throw Error('unexpected provider')}}={}){
   const res={statusCode:200,headers:{},setHeader(k,v){this.headers[k]=v},end(b){this.body=JSON.parse(b)}};
-  await makeOutreachHandler({env:vars,send})({method,headers:h,body},res);
+  await makeOutreachHandler({env:vars,send,clock})({method,headers:h,body},res);
   return res;
 }
 test('default HOLD, GET and unauthorized never dispatch',async()=>{
@@ -49,4 +49,16 @@ test('missing provider credentials and provider failures HOLD',async()=>{
   const r=await run(cmd,{headers,send:async()=>({ok:false,status:403})});
   assert.equal(r.statusCode,502);assert.equal(r.body.state,'HOLD');
   assert.equal((await run(cmd,{headers,send:async()=>({ok:true,json:async()=>({})})})).statusCode,502);
+});
+
+test('DANDELION fixed envelope and deadline are enforced by backend',async()=>{
+ const expected={'dandelion-waseca-chamber-001':'info@wasecachamber.com','dandelion-south-central-sbdc-001':'info@southcentralmnsbdc.com','dandelion-greater-mankato-001':'info@greatermankato.com','dandelion-iacet-phase2-001':'rfp@iacet.org'};
+ let n=0;
+ for(const [messageId,to] of Object.entries(expected)){
+  const command={messageId,confirm:'SEND'};
+  const send=async(url,args)=>{n++;const e=JSON.parse(args.body);assert.deepEqual(e.to,[to]);assert.equal(e.text,OUTBOX[messageId].text);assert.equal(e.reply_to,'us@abundent.org');assert.match(e.from,/us@abundent.org/);return {ok:true,json:async()=>({id:'mock'})}};
+  const r=await run(command,{headers,send,clock:()=>Date.parse('2026-11-30T13:59:59Z')});assert.equal(r.statusCode,202);
+ }
+ const expired=await run({messageId:'dandelion-iacet-phase2-001',confirm:'SEND'},{headers,clock:()=>Date.parse('2026-11-30T14:00:00Z'),send:async()=>{n++;throw Error('must not dispatch')}});
+ assert.equal(expired.statusCode,409);assert.equal(expired.body.reason,'message-deadline-passed');assert.equal(n,4);
 });
