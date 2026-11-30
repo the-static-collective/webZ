@@ -5,6 +5,27 @@
 import {createHash,timingSafeEqual} from 'node:crypto';
 
 export const OUTBOX = Object.freeze({
+  "dandelion-waseca-chamber-001": Object.freeze({
+  "to": "info@wasecachamber.com",
+  "subject": "Local website repair and data cleanup — referral inquiry",
+  "text": "Hello,\n\nI'm a web developer working in the Waseca area and am opening a few small, scoped engagements for local organizations and businesses. I have a professional background in WordPress website production and technical management, along with more recent work on data migration and small-business intake tools.\n\nI'm particularly interested in helping businesses with unfinished or broken websites, cumbersome request forms, or records that need organizing. I can start with a clearly defined repair or assessment rather than require a full website rebuild.\n\nDoes the Chamber have an appropriate way for local service providers to introduce themselves to members who are actively seeking this kind of help? I'd appreciate guidance or a voluntary introduction.\n\nThank you,\nLu\nStatic Collective / Abundent\nus@abundent.org"
+}),
+  "dandelion-south-central-sbdc-001": Object.freeze({
+  "to": "info@southcentralmnsbdc.com",
+  "subject": "Local technical services — advice and referral pathways",
+  "text": "Hello,\n\nI'm developing a small technical services practice in southern Minnesota, focused on WordPress recovery, structured data cleanup and owner-maintainable web intake systems.\n\nI'm looking for the appropriate way to connect these services to small businesses with actual needs, through scoped paid projects. Could your office advise on local vendor referral channels or upcoming opportunities to introduce this work? I would also welcome guidance on setting up the business side responsibly.\n\nThank you,\nLu\nStatic Collective / Abundent\nus@abundent.org"
+}),
+  "dandelion-greater-mankato-001": Object.freeze({
+  "to": "info@greatermankato.com",
+  "subject": "Southern Minnesota technical services — business referral inquiry",
+  "text": "Hello,\n\nI'm a web developer working in the Waseca area, with a background in WordPress production and technical management. I'm offering small, defined website recovery, data cleanup and web intake projects for southern Minnesota businesses.\n\nIs there an appropriate Greater Mankato Growth business support or vendor introduction channel for connecting with members who are actively seeking this assistance? I'd appreciate guidance on the appropriate process or a voluntary introduction.\n\nThank you,\nLu\nStatic Collective / Abundent\nus@abundent.org"
+}),
+  "dandelion-iacet-phase2-001": Object.freeze({
+  "to": "rfp@iacet.org",
+  "subject": "IACET-2026-MKT-01 — Phase 2 clarification",
+  "text": "Hello,\n\nWe are reviewing the Phase 2 website scope of IACET-2026-MKT-01. Thank you for permitting phase-specific proposals.\n\nCould you clarify whether the three recent comparable client references and two case studies may include work performed by the proposed lead while employed at another organization, provided the individual's role and permission to use those references are clearly documented? Also, for Phase 2-only respondents, is the Phase 1 deliverable package expected to include the final prioritized journeys, content disposition guidance and integration requirements before the website scope is finalized?\n\nWe would appreciate inclusion in the consolidated clarification distribution. This inquiry is not a proposal or commitment.\n\nThank you,\nLu\nStatic Collective / Abundent\nus@abundent.org",
+  "expiresAt": "2026-11-30T14:00:00Z"
+}),
   'still-here-cada-safeguarding-001': Object.freeze({
     to: 'info@cadamn.org',
     subject: 'Request for Guidance — Community Survivor Peer-Support Initiative',
@@ -54,7 +75,7 @@ function commandId(body){
   if(body.confirm!=='SEND'||typeof body.messageId!=='string'||!Object.hasOwn(OUTBOX,body.messageId))return null;
   return body.messageId;
 }
-export function makeOutreachHandler({env=process.env,send=fetch}={}){
+export function makeOutreachHandler({env=process.env,send=fetch,clock=()=>Date.now()}={}){
   return async function handler(req,res){
     if(req.method!=='POST'){res.setHeader('Allow','POST');return respond(res,405,{state:'HOLD',reason:'post-only'})}
     if(env.POST_OFFICE_OUTREACH_ENABLED!=='1')return respond(res,503,{state:'HOLD',reason:'external-outreach-disabled'});
@@ -65,6 +86,7 @@ export function makeOutreachHandler({env=process.env,send=fetch}={}){
     const apiKey=env.RESEND_API_KEY;
     if(typeof apiKey!=='string'||apiKey.length<12)return respond(res,503,{state:'HOLD',reason:'sending-service-not-ready'});
     const approved=OUTBOX[id];
+    if(approved.expiresAt&&clock()>=Date.parse(approved.expiresAt))return respond(res,409,{state:'HOLD',reason:'message-deadline-passed'});
     const email={from:FROM,to:[approved.to],reply_to:REPLY_TO,subject:approved.subject,text:approved.text};
     const digest=createHash('sha256').update(JSON.stringify(email)).digest('hex');
     // Resend idempotency protects retries inside 24 hours, not indefinitely.
