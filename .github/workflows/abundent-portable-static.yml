@@ -11,6 +11,7 @@ on:
       - 'bridge/**'
       - 'commons/**'
       - 'jubilee/**'
+      - 'wormhole/**'
       - '.github/workflows/abundent-portable-static.yml'
   workflow_dispatch:
     inputs:
@@ -42,6 +43,8 @@ jobs:
           node-version: '22'
       - name: Verify switchboard contract
         run: npm --prefix apps test
+      - name: Verify Wormhole encounter contract
+        run: node wormhole/test.cjs
       - name: Build self-contained static publication
         run: npm --prefix apps run build
       - name: Validate publish tree
@@ -77,6 +80,8 @@ jobs:
           test -f apps/dist/bridge/suitcase/protocol.mjs
           test -f apps/dist/bridge/suitcase/sw.js
           test -f apps/dist/bridge/suitcase/manifest.webmanifest
+          test -f apps/dist/wormhole/index.html
+          cmp wormhole/index.html apps/dist/wormhole/index.html
           test ! -e apps/dist/.env
       - name: Save provider-independent site bundle
         uses: actions/upload-artifact@v4
