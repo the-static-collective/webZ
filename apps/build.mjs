@@ -11,4 +11,6 @@ cpSync(join(root,'../commons'),join(out,'commons'),{recursive:true});
 cpSync(join(root,'../jubilee'),join(out,'jubilee'),{recursive:true});
 // BRIDGE-001 is an account-free, read-only institutional proposal room.
 cpSync(join(root,'../bridge'),join(out,'bridge'),{recursive:true});
+mkdirSync(join(out,'wormhole'),{recursive:true});
+cpSync(join(root,'../wormhole/index.html'),join(out,'wormhole/index.html'));
 console.log('Abundent Switchboard: static dist built (no accounts, API keys or shared database).');
