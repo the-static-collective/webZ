@@ -29,6 +29,7 @@ async function refresh(){
       const dd=document.createElement('dd');dd.textContent=value;dl.append(dt,dd);
     }
     card.append(dl);
+    if(message.expiresAt){const deadline=document.createElement('p');deadline.textContent='Send before '+new Date(message.expiresAt).toLocaleString()+(message.expired?' · Deadline passed':'');card.append(deadline);}
     const copy=document.createElement('div');copy.className='copy';copy.textContent=message.text;card.append(copy);
     const check=document.createElement('label');check.className='confirm';
     const box=document.createElement('input');box.type='checkbox';box.autocomplete='off';
@@ -36,10 +37,11 @@ async function refresh(){
     txt.textContent='I have reviewed the exact recipient and letter. I authorize this one external send.';
     check.append(box,txt);card.append(check);
     const sendBtn=document.createElement('button');sendBtn.type='button';sendBtn.className='send';
-    sendBtn.textContent='Send this approved letter';sendBtn.disabled=true;
-    box.addEventListener('change',()=>{sendBtn.disabled=!box.checked||sending});
+    sendBtn.textContent=message.expired?'Deadline passed — HOLD':'Send this approved letter';sendBtn.disabled=true;
+    box.disabled=!!message.expired;
+    box.addEventListener('change',()=>{sendBtn.disabled=!!message.expired||!box.checked||sending});
     sendBtn.addEventListener('click',async()=>{
-      if(!box.checked||sending)return;
+      if(message.expired||!box.checked||sending)return;
       sending=true;sendBtn.disabled=true;box.disabled=true;announce('Sending request to provider…');
       try{
         const result=await post({action:'send',confirm:'SEND',messageId:message.messageId},{'X-Post-Office-CSRF':csrf});

@@ -72,8 +72,9 @@ test('email code, signed cookie, expiry, and CSRF gates',async()=>{
 test('review returns immutable source-approved correspondence, no self-signoff',async()=>{
  const {cookie}=await authenticate();
  const out=await invoke('GET',null,{headers:{cookie}});
- assert.equal(out.body.messages.length,1);
- const m=out.body.messages[0];
+ assert.equal(out.body.messages.length,5);
+ assert.equal(out.body.messages[0].messageId,'dandelion-waseca-chamber-001');
+ const m=out.body.messages.find(x=>x.messageId==='still-here-cada-safeguarding-001');
  assert.equal(m.to,'info@cadamn.org');
  assert.match(m.text,/Still Here/);
  assert.equal(m.status,'REVIEW_REQUIRED_NOT_SENT_BY_THIS_ACTION');
@@ -99,4 +100,21 @@ test('expired codes and provider errors stay HOLD',async()=>{
  assert.equal((await invoke('POST',{action:'verify-code',code},{headers:validHeaders,time:now+2*20*60*1000})).statusCode,401);
  const bad=await invoke('POST',{action:'request-code'},{headers:validHeaders,send:async()=>({ok:false,status:403})});
  assert.equal(bad.statusCode,502);assert.equal(bad.body.state,'HOLD');
+});
+
+test('DANDELION letters are reviewed, fixed and expiry guarded',async()=>{
+ const {cookie,csrf}=await authenticate();
+ const {calls,send}=makeSend();
+ const h={...validHeaders,cookie,'x-post-office-csrf':csrf};
+ const reviewed=await invoke('GET',null,{headers:{cookie}});
+ const m=reviewed.body.messages.find(x=>x.messageId==='dandelion-waseca-chamber-001');
+ assert.equal(m.to,'info@wasecachamber.com');
+ const command={action:'send',confirm:'SEND',messageId:m.messageId};
+ assert.equal((await invoke('POST',{...command,to:'other@example.org'},{headers:h,send})).statusCode,400);
+ assert.equal(calls.length,0);
+ const sent=await invoke('POST',command,{headers:h,send});
+ assert.equal(sent.statusCode,202);
+ assert.equal(sent.body.delivered,false);
+ assert.deepEqual(JSON.parse(calls[0].args.body).to,[m.to]);
+ assert.equal(JSON.parse(calls[0].args.body).text,m.text);
 });

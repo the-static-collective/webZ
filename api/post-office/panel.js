@@ -100,6 +100,7 @@ export function makePanelHandler({env=process.env,send=fetch,clock=()=>Date.now(
       if(!session)return json(res,401,{state:'LOCKED'});
       const messages=Object.entries(OUTBOX).map(([messageId,m])=>({
         messageId,to:m.to,subject:m.subject,text:m.text,from:FROM,
+        ...(m.expiresAt?{expiresAt:m.expiresAt,expired:now>=Date.parse(m.expiresAt)}:{}),
         status:'REVIEW_REQUIRED_NOT_SENT_BY_THIS_ACTION'
       }));
       return json(res,200,{state:'AUTHORIZED',csrf:session.csrf,messages});
@@ -205,7 +206,7 @@ export function makePanelHandler({env=process.env,send=fetch,clock=()=>Date.now(
         setHeader(){},
         end(value){status=this.statusCode;try{result=JSON.parse(value)}catch{result={state:'HOLD',reason:'unrecognized-send-receipt'}}}
       };
-      await makeOutreachHandler({env,send})({
+      await makeOutreachHandler({env,send,clock})({
         method:'POST',
         headers:{authorization:'Bearer '+secret},
         body:{messageId:body.messageId,confirm:'SEND'}
