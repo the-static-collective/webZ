@@ -1,0 +1,8 @@
+{
+  "kind": "in-call exact registry search and type-check functions",
+  "svgRecipes": 4,
+  "traceRecipes": 4,
+  "refused": 4,
+  "traceBudget5": 0,
+  "execution": "pending"
+}
