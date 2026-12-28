@@ -1,0 +1,8 @@
+{
+  "kind": "in-call equivalent equation check, not imported module or Java parity",
+  "repeat": true,
+  "bounds": true,
+  "distinctIntervals": 24,
+  "distinctDepths": 390,
+  "seedDifferences": 60
+}

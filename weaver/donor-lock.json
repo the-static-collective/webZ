@@ -1,0 +1,20 @@
+{
+  "schema": "webz.weaver.donor-lock/v1",
+  "parent": "cc4d8945ad2226a708e0b4a32672602abb665e48",
+  "donors": [
+    {
+      "repo": "the-static-collective/HUMKIN",
+      "commit": "8c16e1a6e46adb045f92d9dc16c77ad80c09d1e4",
+      "path": "apps/android/app/src/main/java/org/abundent/humkinradio/FractalSignalPattern.java",
+      "blob": "20e96c68d916db2cffc3fe3f8c0509d7d4f412a9",
+      "test_blob": "a094f1e24bff5a9237d851493d19892dbb07438c",
+      "use": "mathematical port; visual adapter new; independent Java comparison pending"
+    }
+  ],
+  "nonimports": [
+    "Dogram FIVEFOLD is a synthetic capability witness, not a geometry engine",
+    "lemonPRESS physical composer inspected but not integrated",
+    "Toaster and live MEGA runtime not recovered"
+  ],
+  "authority": "none"
+}
