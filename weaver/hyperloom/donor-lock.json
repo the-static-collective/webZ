@@ -1,0 +1,15 @@
+{
+  "schema": "webz.hyperloom.donor-lock/v1",
+  "repo": "the-static-collective/the-haunted-toaster",
+  "commit": "2c9df3844594635f353231f6ecbe60b6290cdbdb",
+  "files": {
+    "hyperfood/trace.cjs": "881e179e0ef1af3e648c7f60d7919000d6205c37",
+    "hyperfood/schema.cjs": "190866714ff5d05d42d921aa6568ef7e1e576014",
+    "hyperfood/identity.cjs": "13a16a466675d0f8915dd3328179294ccdd01d35",
+    "hyperfood/graph.cjs": "42d141dac8bef50a1909f4427431c6776295afaa",
+    "hyperfood/registry.cjs": "ec53ed91dc67afb24bd5666473f2516b9c35eac8",
+    "generation/canonical.cjs": "00b0231d001c6d51322d65a12153782cab2e6072",
+    "video-pantry/schema.cjs": "4ce38303fac7683a90e77237d03114058e947629"
+  },
+  "authority": "none"
+}
