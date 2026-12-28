@@ -1,0 +1,6 @@
+{
+  "scope": "in-call exact exported function definitions; not Node/browser test",
+  "examples": 36,
+  "distinct": 36,
+  "refused": 6
+}
