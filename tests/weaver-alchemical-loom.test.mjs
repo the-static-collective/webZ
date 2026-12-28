@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {genome,weave,svg,receipt,verify} from '../weaver/alchemical-loom/engine.mjs';
+test('exact donors and replay',()=>{assert(verify());const g=genome();assert.equal(svg(g),svg(JSON.parse(JSON.stringify(g))));assert.deepEqual(receipt(g),receipt(g));});
+test('memory and path tolerance independently change geometry',()=>{const g=genome(),a=weave(g),b=weave({...g,memory:1}),c=weave({...g,tolerance:0});assert.notDeepEqual(a.paths.map(p=>p.raw),b.paths.map(p=>p.raw));assert.deepEqual(a.paths.map(p=>p.raw),c.paths.map(p=>p.raw));assert(a.paths.reduce((n,p)=>n+p.points.length,0)<c.paths.reduce((n,p)=>n+p.points.length,0));assert.deepEqual(a.events,b.events);});
+test('bounded refusal',()=>{const g=genome();for(const x of [{...g,memory:0},{...g,tolerance:9},{...g,ast:['eval',1]},{...g,size:99}])assert.throws(()=>weave(x));});
