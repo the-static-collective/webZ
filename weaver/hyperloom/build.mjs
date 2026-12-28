@@ -1,0 +1,1 @@
+import {mkdir,writeFile} from 'node:fs/promises';import {build,html} from './engine.mjs';const out=process.argv[2];if(!out)throw Error('Supply a new output directory');const m=build();await mkdir(out);for(const [name,body] of Object.entries({'projection.json':JSON.stringify(m,null,2)+'\n','surface.svg':m.svg,'index.html':html(m)}))await writeFile(out+'/'+name,body,{flag:'wx'});
