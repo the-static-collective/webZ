@@ -1,0 +1,113 @@
+{
+  "schema": "webz.strange-loom.quarry/v1",
+  "parent": "9db223c5c0caa5757376d9066541e156b118634b",
+  "authority": "none",
+  "candidates": [
+    {
+      "repo": "aemkei/tixy",
+      "commit": "49e528dc14bdb900d1c031d1f95f29504f53f789",
+      "role": "scalar field",
+      "license": "ISC declared in package; full notice review pending",
+      "admission": "candidate",
+      "executionAuthorized": false,
+      "imported": false
+    },
+    {
+      "repo": "neurofuzzy/patterin",
+      "commit": "1d1a6999efdb53342c2c6b1c88747a8a92b02a10",
+      "role": "geometry/path",
+      "license": "MIT license inspected",
+      "admission": "candidate",
+      "executionAuthorized": false,
+      "imported": false
+    },
+    {
+      "repo": "axisrow/demoscene_classics",
+      "commit": "697c6ed365943cb1ce4077b3934aff54d10b6147",
+      "role": "demoscene effects",
+      "license": "no license in inspected package; HOLD",
+      "admission": "candidate",
+      "executionAuthorized": false,
+      "imported": false
+    },
+    {
+      "repo": "greggman/html5bytebeat",
+      "commit": "a266d2f6f212cb7709ccfec2dbdd273d6d6ac6c2",
+      "role": "audio expressions",
+      "license": "MIT license inspected",
+      "admission": "candidate",
+      "executionAuthorized": false,
+      "imported": false
+    },
+    {
+      "repo": "azizghuloum/cfdg",
+      "commit": "db31ef658e748b9dc0d4933bf22294fa698d31fb",
+      "role": "recursive artwork grammar",
+      "license": "review required",
+      "admission": "candidate",
+      "executionAuthorized": false,
+      "imported": false
+    },
+    {
+      "repo": "lukaszlysakowski/redaction-plotter",
+      "commit": "692d88cdcdcc7750d051400bc1c2f5c91d3a30fe",
+      "role": "glyphs/plotting",
+      "license": "review required",
+      "admission": "candidate",
+      "executionAuthorized": false,
+      "imported": false
+    },
+    {
+      "repo": "pywkt/plottter",
+      "commit": "0b66a714cdfc2f821e4d06d31c2a2be0eb89cbeb",
+      "role": "physical paths",
+      "license": "review required",
+      "admission": "candidate",
+      "executionAuthorized": false,
+      "imported": false
+    },
+    {
+      "repo": "emptyflash/bl4st",
+      "commit": "4f180a62dfb43bcb2c3db7069568d97f21aa8906",
+      "role": "fractal flames",
+      "license": "review required",
+      "admission": "candidate",
+      "executionAuthorized": false,
+      "imported": false
+    },
+    {
+      "repo": "jasonwebb/2d-differential-growth-experiments",
+      "commit": "3d846dda6f08aa80eb68de55ddd723c9fe94d016",
+      "role": "morphogenesis",
+      "license": "review required",
+      "admission": "candidate",
+      "executionAuthorized": false,
+      "imported": false
+    },
+    {
+      "repo": "heygen-com/hyperframes",
+      "commit": "f02db1338e9a4c9ead4dd6132cd2658b6555841c",
+      "role": "temporal projection",
+      "license": "review required",
+      "admission": "candidate",
+      "executionAuthorized": false,
+      "imported": false
+    },
+    {
+      "repo": "opentypejs/opentype.js",
+      "commit": "508edea4d5eb444baf044d0341bde7c88c17e101",
+      "role": "glyph paths",
+      "license": "review required",
+      "admission": "candidate",
+      "executionAuthorized": false,
+      "imported": false
+    }
+  ],
+  "internalAncestry": {
+    "repo": "the-static-collective/carp-seed",
+    "ref": "seed-000019",
+    "path": "grammar.c",
+    "blob": "61377ced029a430eeecef794fa427c9dfb7e0f50",
+    "use": "bounded prefix grammar inspiration only; no native integer evaluator port"
+  }
+}

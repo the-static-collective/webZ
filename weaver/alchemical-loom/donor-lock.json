@@ -1,0 +1,31 @@
+{
+  "schema": "webz.alchemical-loom.donor-lock/v1",
+  "parent": "516b0b39660c453245891919e33d9bcb09bd3e56",
+  "donors": [
+    {
+      "repo": "mourner/simplify-js",
+      "commit": "0777f8ac6f81b15239a4dc80b6d83f956b1b7110",
+      "license": "BSD-2-Clause",
+      "paths": {
+        "simplify.js": "339c84f53d0dd81348774d4f8f691e36c7ca86b6",
+        "LICENSE": "bda6bcc2dc1f5ac029c03750c72c07b5ba8b4f82"
+      }
+    },
+    {
+      "repo": "greggman/html5bytebeat",
+      "commit": "a266d2f6f212cb7709ccfec2dbdd273d6d6ac6c2",
+      "license": "MIT",
+      "paths": {
+        "src/WrappingStack.js": "b010cb2a40e36c3759bf43a9cec8fce8fece0697",
+        "LICENSE.md": "bbf3746634751cb16c21a796fd52e8b088902f75"
+      }
+    }
+  ],
+  "files": {
+    "vendor/simplify/simplify.cjs": "339c84f53d0dd81348774d4f8f691e36c7ca86b6",
+    "vendor/simplify/LICENSE": "bda6bcc2dc1f5ac029c03750c72c07b5ba8b4f82",
+    "vendor/bytebeat/WrappingStack.mjs": "b010cb2a40e36c3759bf43a9cec8fce8fece0697",
+    "vendor/bytebeat/LICENSE.md": "bbf3746634751cb16c21a796fd52e8b088902f75"
+  },
+  "authority": "none"
+}

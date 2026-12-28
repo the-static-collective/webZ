@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{presets,field,svg,events}from '../weaver/strange-loom/field.mjs';
+test('36 distinct repeatable projections',()=>{const seen=new Set();for(const a of Object.values(presets))for(const t of [0,1,3]){const q=field(a,t);assert.deepEqual(q,field(a,t));for(const m of ['dots','threads','tiles']){const h=svg(q,m);assert.equal(h,svg(q,m));seen.add(h);}}assert.equal(seen.size,36);});
+test('refuse unknown code, arity, magnitude, time, sample budget and tamper',()=>{for(const f of [()=>field(['eval','x'],0),()=>field(['sin','x','y'],0),()=>field(['mul',1000,['mul',1000,1000]],0),()=>field('x',121),()=>field('x',0,33),()=>svg({...field('x',0),values:[]},'dots')])assert.throws(f);});
+test('event grid deterministic and bounded',()=>{const a=events(presets.wave);assert.deepEqual(a,events(presets.wave));assert.equal(a.length,9);assert(a.every(e=>e.strength>=0&&e.strength<=1));});

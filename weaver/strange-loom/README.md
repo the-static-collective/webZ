@@ -1,0 +1,3 @@
+# STRANGE LOOM 004
+
+Pinned source quarry; original bounded numeric prefix AST interpreter, inspired by tixy and Carp Seed, not a port of either. Sample a canonical scalar field and project to SVG dots, threads or tiles. Export explicit sampled event grid as proposed HyperFood input (not inferred music, not yet wired). No arbitrary JS, eval, network, installed donor packages, physical plotter action or publication. Run `node --test tests/weaver-strange-loom.test.mjs`. Open `/weaver/strange-loom/` with WebZ local server. Donor licenses and dependencies must be reviewed before copying or running. The field and render are separate. Browser/Node suite pending.
